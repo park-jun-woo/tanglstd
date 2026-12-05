@@ -4,6 +4,7 @@ package mail
 
 import (
 	"fmt"
+	"mime"
 	"net/smtp"
 
 	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
@@ -14,7 +15,10 @@ import (
 
 // SendEmail is a do: it sends a plain-text email through the SMTP server
 // host:port with PLAIN auth. Inputs: host, port (int64), username and
-// password (optional, "" when absent), from, to, subject, body. It has no
+// password (optional, "" when absent), from, to, subject, body. The subject
+// is RFC 2047 B-encoded when it holds anything but printable ASCII, so a
+// CR/LF in it cannot add a header (to and from are checked for CR/LF by
+// net/smtp). It has no
 // outputs; a missing or mistyped input or an SMTP failure is returned as an
 // error. net/smtp takes no context.Context, so none is used.
 func SendEmail(ctx toulmin.Context, specs toulmin.Specs) error {
@@ -51,7 +55,7 @@ func SendEmail(ctx toulmin.Context, specs toulmin.Specs) error {
 		return err
 	}
 	auth := smtp.PlainAuth("", username, password, host)
-	msg := fmt.Sprintf("From: %s\r\nTo: %s\r\nSubject: %s\r\n\r\n%s", from, to, subject, body)
+	msg := fmt.Sprintf("From: %s\r\nTo: %s\r\nSubject: %s\r\n\r\n%s", from, to, mime.BEncoding.Encode("utf-8", subject), body)
 	addr := fmt.Sprintf("%s:%d", host, port)
 	return smtp.SendMail(addr, auth, from, []string{to}, []byte(msg))
 }
