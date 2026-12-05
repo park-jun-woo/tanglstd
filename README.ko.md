@@ -1,6 +1,6 @@
 # tanglstd
 
-[![version](https://img.shields.io/badge/version-0.1.3-blue)](https://github.com/park-jun-woo/tanglstd/releases)
+[![version](https://img.shields.io/badge/version-0.1.4-blue)](https://github.com/park-jun-woo/tanglstd/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://opensource.org/licenses/MIT)
 
 [English](README.md)
@@ -20,7 +20,7 @@ TANGL 표준 함수 패키지. [toulmin](https://github.com/park-jun-woo/toulmin
 | rule | `func(ctx toulmin.Context, specs toulmin.Specs) (float64, any)` | 판정만 한다. 맥락을 읽기만 하고 쓰지 않는다. 판정값은 [-1, 1](양수 = 성립), 둘째 값은 근거(evidence) |
 | do | `func(ctx toulmin.Context, specs toulmin.Specs) error` | 실행한다. 선언한 출력만 맥락에 쓴다. 실패는 `error`(HTTP 의미가 있으면 `errors.ServiceError`) |
 
-- **입력**: 필수는 `toulmin.Arg[T](ctx, specs, "이름")`, 선택은 `toulmin.OptArg[T]`. 값은 `InSpec{Name, Value}`로 오고, 맥락 참조(`InSpec{Path}`, 값 안 어디든 `toulmin.CtxRef{Path}`)는 읽는 시점에 풀린다.
+- **입력**: 필수는 `toulmin.Arg[T](ctx, specs, "이름")`(없음·경로 없음·풀리지 않는 `CtxRef`·nil은 오류), 선택은 `toulmin.OptArg[T]`(없음·nil은 0값). nil이 뜻 있는 값인 필수 입력(`expression.Equals`·`IsEmpty` 같은 비교 피연산자)은 `Specs.Get`으로 읽는다. 값은 `InSpec{Name, Value}`로 오고, 맥락 참조(`InSpec{Path}`, 값 안 어디든 `toulmin.CtxRef{Path}`)는 읽는 시점에 풀린다.
 - **출력**: `specs.Set(ctx, "이름", v)`. 실제 맥락 경로는 호출하는 쪽의 `OutSpec{Name, Path}`가 정한다.
 - **맥락 키를 하드코딩하지 않는다.** 모든 입출력은 specs로 받는다. 예외는 `response` 패키지 함수가 `"response"`(`response.CtxKey`)에 쓰는 것뿐이다.
 - **등록**: 패키지마다 `var Funcs = toulmin.Registry{"F": {Fn: F, Usage: …}}` 하나(R1·R3). export한 rule·do는 모두 `Funcs`에 있어야 하고, `Funcs`에 있는 것만 TANGL에서 부를 수 있다(R2, `Registry.Check`가 검사).

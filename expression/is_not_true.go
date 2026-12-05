@@ -8,6 +8,6 @@ import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
 // (`x` equals "true"): +1 unless value's "%v" form is exactly "true", so a
 // missing value is +1.
 func IsNotTrue(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {
-	lhs, err := toulmin.Arg[any](ctx, specs, "value")
-	return decide("equals", lhs, err == nil, "true", true, true)
+	lhs, ok := specs.Get(ctx, "value")
+	return decide("equals", lhs, ok, "true", true, true)
 }

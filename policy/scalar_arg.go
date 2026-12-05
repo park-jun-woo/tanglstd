@@ -10,12 +10,16 @@ import (
 
 // scalarArg reads the required input name and returns its scalarForm, so an
 // ID compares by value whatever its Go type (int64 5 = "5" = json.Number
-// "5"). A nil value gives "" — callers treat "" as never equal. A missing
+// "5"). A nil value gives "" — callers treat "" as never equal, so nil is a
+// value here and the input is read with Specs.Get, not toulmin.Arg. A missing
 // input, or a value that is not a string or number, is an error.
 func scalarArg(ctx toulmin.Context, specs toulmin.Specs, name string) (string, error) {
-	v, err := toulmin.Arg[any](ctx, specs, name)
-	if err != nil || v == nil {
-		return "", err
+	v, ok := specs.Get(ctx, name)
+	if !ok {
+		return "", fmt.Errorf("policy: missing input %q", name)
+	}
+	if v == nil {
+		return "", nil
 	}
 	s, ok := scalarForm(v)
 	if !ok {

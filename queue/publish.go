@@ -20,7 +20,7 @@ import (
 //
 // Inputs:
 //   - topic (string, required)
-//   - payload (any, required) — json-marshalled
+//   - payload (any, required, not null) — json-marshalled
 //   - delay (int64, optional) — delivery delay in seconds; memory ignores it
 //   - priority (string, optional) — "high", "normal" (default), "low";
 //     memory ignores it

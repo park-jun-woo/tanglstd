@@ -5,8 +5,8 @@ package price
 import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
 
 // IsAlreadyDiscounted is a rule: +1 when request-metadata["discounted"] is
-// true, -1 otherwise (no key, a non-bool value or a nil map count as not
-// discounted). A missing or mistyped input is -1 with the input error as
+// true, -1 otherwise (no key, a non-bool value or a typed nil map count as not
+// discounted). A missing, null or mistyped input is -1 with the input error as
 // evidence.
 func IsAlreadyDiscounted(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {
 	meta, err := toulmin.Arg[map[string]any](ctx, specs, "request-metadata")

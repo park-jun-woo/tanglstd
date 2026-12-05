@@ -1,5 +1,5 @@
 //ff:func feature=queue type=util control=iteration dimension=1
-//ff:what TestPublish — 미초기화 오류, 구독자 전달(여러 토픽), 구독자 없음, delay·priority 전달, 입력·직렬화·핸들러 오류
+//ff:what TestPublish — 미초기화 오류, 구독자 전달(여러 토픽), 구독자 없음, delay·priority 전달, 입력(null payload 포함)·직렬화·핸들러 오류
 package queue
 
 import (
@@ -64,7 +64,10 @@ func TestPublish(t *testing.T) {
 	if fb.topic != "t" || fb.data != `"x"` || fb.cfg != (PublishConfig{Delay: 30, Priority: "low"}) {
 		t.Fatalf("fake: %+v", fb)
 	}
-	if err := Publish(ctx, toulmin.Specs{in("topic", "t"), in("payload", nil)}); err != nil || fb.data != "null" || fb.cfg != (PublishConfig{Priority: "normal"}) {
+	if err := Publish(ctx, toulmin.Specs{in("topic", "t"), in("payload", int64(1))}); err != nil || fb.data != "1" || fb.cfg != (PublishConfig{Priority: "normal"}) {
 		t.Fatalf("defaults: %v %+v", err, fb)
+	}
+	if err := Publish(ctx, toulmin.Specs{in("topic", "t"), in("payload", nil)}); err == nil {
+		t.Fatal("null payload: want error")
 	}
 }

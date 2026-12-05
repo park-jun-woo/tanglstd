@@ -5,8 +5,8 @@ package approve
 import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
 
 // IsUrgent is a rule: +1 when request-metadata["urgent"] is true, -1
-// otherwise (no key, a non-bool value or a nil map count as not urgent). A
-// missing or mistyped input is -1 with the input error as evidence.
+// otherwise (no key, a non-bool value or a typed nil map count as not urgent). A
+// missing, null or mistyped input is -1 with the input error as evidence.
 func IsUrgent(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {
 	meta, err := toulmin.Arg[map[string]any](ctx, specs, "request-metadata")
 	if err != nil {

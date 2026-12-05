@@ -27,7 +27,7 @@ payload를 JSON으로 직렬화해 활성 Backend에 발행한다.
 | in | 타입 | 필수 | 설명 |
 |---|---|---|---|
 | `topic` | string | 예 | 토픽 이름 |
-| `payload` | any | 예 | 메시지 본문. JSON으로 직렬화 |
+| `payload` | any | 예 | 메시지 본문. JSON으로 직렬화(null이면 오류) |
 | `delay` | int64 | 아니오 | 전달 지연(초). memory는 무시 |
 | `priority` | string | 아니오 | `"high"` / `"normal"`(기본) / `"low"`. memory는 무시 |
 

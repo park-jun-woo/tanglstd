@@ -1,6 +1,6 @@
 # tanglstd
 
-[![version](https://img.shields.io/badge/version-0.1.3-blue)](https://github.com/park-jun-woo/tanglstd/releases)
+[![version](https://img.shields.io/badge/version-0.1.4-blue)](https://github.com/park-jun-woo/tanglstd/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://opensource.org/licenses/MIT)
 
 [한국어](README.ko.md)
@@ -20,7 +20,7 @@ Every rule and do function in the packages below follows this contract. New func
 | rule | `func(ctx toulmin.Context, specs toulmin.Specs) (float64, any)` | Judges only. Reads the context, never writes it. The verdict is in [-1, 1] (positive = holds); the second value is the evidence |
 | do | `func(ctx toulmin.Context, specs toulmin.Specs) error` | Executes. Writes only its declared outputs to the context. Failure is an `error` (`errors.ServiceError` when it carries HTTP meaning) |
 
-- **Input**: required via `toulmin.Arg[T](ctx, specs, "name")`, optional via `toulmin.OptArg[T]`. Values arrive as `InSpec{Name, Value}`; context references (`InSpec{Path}`, or `toulmin.CtxRef{Path}` anywhere inside a value) are resolved at read time.
+- **Input**: required via `toulmin.Arg[T](ctx, specs, "name")` (missing, absent path, unresolved `CtxRef` or nil is an error), optional via `toulmin.OptArg[T]` (missing or nil is the zero value). A required input for which nil is a meaningful value (comparison operands such as `expression.Equals`, `IsEmpty`) is read with `Specs.Get`. Values arrive as `InSpec{Name, Value}`; context references (`InSpec{Path}`, or `toulmin.CtxRef{Path}` anywhere inside a value) are resolved at read time.
 - **Output**: `specs.Set(ctx, "name", v)`. The actual context path is decided by the caller's `OutSpec{Name, Path}`.
 - **No hard-coded context keys.** All inputs and outputs go through specs. The only exception is the `response` package writing to `"response"` (`response.CtxKey`).
 - **Registration**: one `var Funcs = toulmin.Registry{"F": {Fn: F, Usage: …}}` per package (R1, R3). Every exported rule and do must be in `Funcs`, and only what is in `Funcs` is callable from TANGL (R2, checked by `Registry.Check`).
