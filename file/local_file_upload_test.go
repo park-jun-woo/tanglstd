@@ -1,5 +1,5 @@
 //ff:func feature=file type=util control=sequence
-//ff:what TestLocalFileUpload — writes nested paths; MkdirAll, Create and Copy failures pass through
+//ff:what TestLocalFileUpload — writes nested paths; a key out of the root, MkdirAll, Create and Copy failures pass through
 package file
 
 import (
@@ -26,6 +26,9 @@ func TestLocalFileUpload(t *testing.T) {
 	}
 	if err := f.Upload(ctx, "a/b", strings.NewReader("x")); err == nil {
 		t.Fatal("Create over a directory: want error")
+	}
+	if err := f.Upload(ctx, "../e.txt", strings.NewReader("x")); err == nil {
+		t.Fatal("key out of the root: want error")
 	}
 	if err := f.Upload(ctx, "e.txt", iotest.ErrReader(os.ErrClosed)); err == nil {
 		t.Fatal("Copy from failing reader: want error")

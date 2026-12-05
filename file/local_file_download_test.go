@@ -1,5 +1,5 @@
 //ff:func feature=file type=util control=sequence
-//ff:what TestLocalFileDownload — opens an existing file; a missing file is an error
+//ff:what TestLocalFileDownload — opens an existing file; a missing file or a key out of the root is an error
 package file
 
 import (
@@ -28,5 +28,8 @@ func TestLocalFileDownload(t *testing.T) {
 	}
 	if _, err := f.Download(ctx, "missing.txt"); err == nil {
 		t.Fatal("missing file: want error")
+	}
+	if rc, err := f.Download(ctx, "../a.txt"); err == nil || rc != nil {
+		t.Fatalf("key out of the root: got (%v, %v), want an error", rc, err)
 	}
 }
