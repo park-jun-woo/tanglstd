@@ -46,9 +46,10 @@ if err := file.Download(ctx, specs); stderrors.As(err, &se) && se.Status == 404 
 
 ### Local (`NewLocalFile`)
 
-- 루트 디렉터리 `root` 기준으로 `filepath.Join(root, key)` 경로에 파일을 저장한다.
-- Upload 시 `os.MkdirAll(dir, 0o755)`로 중첩 디렉터리를 자동 생성한다(`a/b/c/d.txt` 허용).
-- Download는 `os.Open`, Delete는 `os.Remove`를 쓴다.
+- 루트 디렉터리 `root` 아래 `key` 경로에 파일을 저장한다. 경로는 `os.Root`로 풀어서 루트 밖으로 나갈 수 없다.
+- `key`는 루트 아래 상대 경로여야 한다(`filepath.IsLocal`). 절대 경로·`..`로 루트를 벗어나는 키·빈 키는 400 `*errors.ServiceError`다. 루트 안의 심볼릭 링크가 루트 밖을 가리켜도 오류다.
+- Upload 시 루트와 중첩 디렉터리를 `0o755`로 자동 생성한다(`a/b/c/d.txt` 허용).
+- Download는 `Root.Open`, Delete는 `Root.Remove`를 쓴다. 루트가 없으면 Download는 404, Delete는 성공이다.
 
 ### S3 (`NewS3File`)
 

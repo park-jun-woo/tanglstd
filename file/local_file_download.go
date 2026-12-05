@@ -1,15 +1,20 @@
 //ff:func feature=file type=util control=sequence
-//ff:what localFile.Download — opens the file at root/key
+//ff:what localFile.Download — opens the file at root/key (키가 루트 밖이면 400)
 package file
 
 import (
 	"context"
 	"io"
-	"os"
-	"path/filepath"
 )
 
+// Download opens root/key through os.Root. A key that is absolute or climbs
+// out of the root is a 400 error; a symlink leading out of the root is an
+// error too.
 func (f *localFile) Download(_ context.Context, key string) (io.ReadCloser, error) {
-	path := filepath.Join(f.root, key)
-	return os.Open(path)
+	r, name, err := openLocalRoot(f.root, key, false)
+	if err != nil {
+		return nil, err
+	}
+	defer r.Close()
+	return r.Open(name)
 }
