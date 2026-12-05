@@ -26,7 +26,7 @@ func TestNotEquals(t *testing.T) {
 		{"boundary: empty strings", toulmin.Specs{toulmin.InSpec{Name: "value", Value: ""}, toulmin.InSpec{Name: "target", Value: ""}}, -1},
 		{"missing value", toulmin.Specs{toulmin.InSpec{Name: "target", Value: "VIP"}}, 1},
 		{"absent ctx path", toulmin.Specs{toulmin.InSpec{Name: "value", Path: []string{"nope"}}, toulmin.InSpec{Name: "target", Value: "VIP"}}, 1},
-		{"missing target is nil", toulmin.Specs{toulmin.InSpec{Name: "value", Value: nil}}, -1},
+		{"nil equals nothing, not even a missing target", toulmin.Specs{toulmin.InSpec{Name: "value", Value: nil}}, 1},
 		{"type mismatch: int64 vs string", toulmin.Specs{toulmin.InSpec{Name: "value", Value: int64(5)}, toulmin.InSpec{Name: "target", Value: "5"}}, -1},
 		{"type mismatch: bool vs string", toulmin.Specs{toulmin.InSpec{Name: "value", Value: true}, toulmin.InSpec{Name: "target", Value: "true"}}, -1},
 		{"type mismatch: float vs int", toulmin.Specs{toulmin.InSpec{Name: "value", Value: float64(5)}, toulmin.InSpec{Name: "target", Value: int64(5)}}, -1},

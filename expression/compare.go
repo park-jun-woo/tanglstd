@@ -7,21 +7,24 @@ import (
 	"strings"
 )
 
-// compare applies a tangl comparison operator exactly as tangl's
-// eval.compareVals / gen tanglCompareVal do: both sides are compared in
+// compare applies a tangl comparison operator: both sides are compared in
 // their fmt "%v" string form, and a no-value lhs (ok=false) satisfies only
-// "is empty". "equals ignoring case" is not a tangl operator: it is "equals"
-// with strings.EqualFold (EqualsIgnoreCase). An unknown operator is false.
+// "is empty". A nil side (untyped or a typed nil pointer, map or slice) is
+// empty and equals nothing, not even another nil, so a missing owner never
+// equals a missing user and the string "<nil>" never equals a nil. An empty
+// slice or map is empty too. "equals ignoring case" is not a tangl operator:
+// it is "equals" with strings.EqualFold (EqualsIgnoreCase). An unknown
+// operator is false.
 func compare(op string, lhs any, ok bool, rhs any) bool {
 	switch op {
 	case "is empty":
-		return !ok || lhs == nil || fmt.Sprintf("%v", lhs) == ""
+		return !ok || isEmptyValue(lhs)
 	case "is not empty":
-		return ok && lhs != nil && fmt.Sprintf("%v", lhs) != ""
+		return ok && !isEmptyValue(lhs)
 	case "equals":
-		return ok && fmt.Sprintf("%v", lhs) == fmt.Sprintf("%v", rhs)
+		return ok && !isNil(lhs) && !isNil(rhs) && fmt.Sprintf("%v", lhs) == fmt.Sprintf("%v", rhs)
 	case "equals ignoring case":
-		return ok && strings.EqualFold(fmt.Sprintf("%v", lhs), fmt.Sprintf("%v", rhs))
+		return ok && !isNil(lhs) && !isNil(rhs) && strings.EqualFold(fmt.Sprintf("%v", lhs), fmt.Sprintf("%v", rhs))
 	case "is in":
 		return isMember(lhs, ok, rhs)
 	case "is greater than", "is less than", "is at most", "is at least":

@@ -33,7 +33,7 @@ func TestIsInArray(t *testing.T) {
 		{"[]any empty", toulmin.Specs{in("value", "GOLD"), in("list", []any{})}, -1},
 		{"[]any nil", toulmin.Specs{in("value", "GOLD"), in("list", []any(nil))}, -1},
 		{"[]any missing value", toulmin.Specs{in("list", []any{"GOLD"})}, -1},
-		{"[]any nil value vs nil element", toulmin.Specs{in("value", nil), in("list", []any{nil})}, 1},
+		{"[]any nil value is never a member, not even of nil", toulmin.Specs{in("value", nil), in("list", []any{nil})}, -1},
 		{"[]any nil value vs strings", toulmin.Specs{in("value", nil), in("list", []any{"", "GOLD"})}, -1},
 		{"[]string holds", toulmin.Specs{in("value", "GOLD"), in("list", []string{"VIP", "GOLD"})}, 1},
 		{"[]string int64 value", toulmin.Specs{in("value", int64(2)), in("list", []string{"1", "2"})}, 1},

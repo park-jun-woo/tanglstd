@@ -24,7 +24,7 @@ func TestEqualsIgnoreCase(t *testing.T) {
 		{"whitespace not trimmed", toulmin.Specs{in("value", " a@b.c"), in("target", "a@b.c")}, -1},
 		{"empty strings", toulmin.Specs{in("value", ""), in("target", "")}, 1},
 		{"missing value", toulmin.Specs{in("target", "a")}, -1},
-		{"missing target is nil", toulmin.Specs{in("value", nil)}, 1},
+		{"nil equals nothing, not even a missing target", toulmin.Specs{in("value", nil)}, -1},
 		{"type mismatch: bool vs string", toulmin.Specs{in("value", true), in("target", "TRUE")}, 1},
 		{"ctx path", toulmin.Specs{toulmin.InSpec{Name: "value", Path: []string{"email"}}, in("target", "person@gmail.com")}, 1},
 	}
