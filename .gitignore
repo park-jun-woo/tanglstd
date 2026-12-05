@@ -4,6 +4,7 @@ AGENTS.md
 .claude/
 .clari/
 **/.tsma/
+tsma-results.jsonl
 .whyso/
 
 # 비밀
