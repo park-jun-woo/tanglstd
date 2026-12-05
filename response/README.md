@@ -38,7 +38,7 @@ type FileData struct {
 | `JSONStatus` | do | `status: int64` (필수, 100–599), `body: map[string]any` (없으면 `{}`) | 상태를 정한 JSON (성공 응답이 둘 이상인 op) |
 | `NoContent` | do | — | 204 |
 | `Redirect` | do | `location: string` (필수), `status: int64` (301·302·303·307·308, 기본 302) | 리다이렉트 |
-| `File` | do | `path`·`content` 중 하나, `filename`, `content-type`, `disposition` (모두 `string`) | 파일 내려받기·바로 보기 |
+| `File` | do | `path`·`content` 중 하나, `filename`, `content-type`, `disposition` (모두 `string`) | 파일 내려받기·바로 보기. `path`에 `..` 요소가 있으면 오류 |
 | `Cookie` | do | `name` (필수), `value`, `max-age: int64`, `path`, `domain`, `secure: bool`, `http-only: bool`, `same-site` | Set-Cookie 더하기 |
 | `ClearCookie` | do | `name` (필수), `path`, `domain` | 쿠키 지우기 (Max-Age=0) |
 | `Header` | do | `name`, `value` (필수) | 응답 헤더 더하기 (`Add`) |

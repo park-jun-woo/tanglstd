@@ -11,7 +11,8 @@ import (
 
 // readFileData reads path or content (exactly one), filename (default: base
 // of path), content-type (default: contentTypeOf(filename)) and disposition
-// ("attachment" default, or "inline").
+// ("attachment" default, or "inline"). A path with a ".." element is an
+// error, so a path built from request data cannot climb out of its directory.
 func readFileData(ctx toulmin.Context, specs toulmin.Specs) (FileData, error) {
 	s, err := optStrings(ctx, specs, "path", "content", "filename", "content-type", "disposition")
 	if err != nil {
@@ -22,6 +23,8 @@ func readFileData(ctx toulmin.Context, specs toulmin.Specs) (FileData, error) {
 	switch {
 	case (f.Path == "") == !hasContent:
 		return FileData{}, fmt.Errorf("response: File: give exactly one of path and content")
+	case hasDotDot(f.Path):
+		return FileData{}, fmt.Errorf("response: File: path %q has a \"..\" element", f.Path)
 	case hasContent:
 		f.Content = []byte(s["content"])
 	case f.Filename == "":
