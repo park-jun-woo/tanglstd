@@ -1,6 +1,6 @@
 # tanglstd
 
-[![version](https://img.shields.io/badge/version-0.1.4-blue)](https://github.com/park-jun-woo/tanglstd/releases)
+[![version](https://img.shields.io/badge/version-0.1.5-blue)](https://github.com/park-jun-woo/tanglstd/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://opensource.org/licenses/MIT)
 
 [English](README.md)
