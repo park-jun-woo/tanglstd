@@ -1,6 +1,6 @@
 # tanglstd
 
-[![version](https://img.shields.io/badge/version-0.1.0-blue)](https://github.com/park-jun-woo/tanglstd/releases)
+[![version](https://img.shields.io/badge/version-0.1.1-blue)](https://github.com/park-jun-woo/tanglstd/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://opensource.org/licenses/MIT)
 
 [한국어](README.ko.md)
@@ -53,11 +53,13 @@ The ssac runtime ported to the rule/do form. Only functions in each package's `v
 | `client` | — | `Describe` | — |
 | `config` | — | — | `Get`, `MustGet` |
 | `crypto` | `VerifyOTP` | `Encrypt`, `Decrypt`, `GenerateOTP`, `HashToken` | — |
-| `expression` | `IsEmpty`, `IsNotEmpty`, `Equals`, `NotEquals`, `IsIn`, `IsNotIn`, `IsGreaterThan`, `IsNotGreaterThan`, `IsLessThan`, `IsNotLessThan`, `IsAtLeast`, `IsNotAtLeast`, `IsAtMost`, `IsNotAtMost`, `IsTrue`, `IsNotTrue` | — | — |
+| `expression` | `IsEmpty`, `IsNotEmpty`, `Equals`, `NotEquals`, `EqualsIgnoreCase`, `NotEqualsIgnoreCase`, `IsIn`, `IsNotIn`, `IsGreaterThan`, `IsNotGreaterThan`, `IsLessThan`, `IsNotLessThan`, `IsAtLeast`, `IsNotAtLeast`, `IsAtMost`, `IsNotAtMost`, `IsTrue`, `IsNotTrue` | — | — |
 | `errors` | — | `Response` | `ServiceError`, `New`, `Wrap`, `WithDetails` |
 | `file` | — | `Upload`, `Download`, `Delete` | `Init`, `FileModel`, `NewLocalFile`, `NewS3File` |
+| `google` | — | `FetchTokeninfo`, `ValidateClaims` | `Init` |
 | `image` | — | `Thumbnail`, `OgImage` | — |
-| `mail` | — | `SendEmail`, `SendTemplateEmail` | — |
+| `mail` | — | `SendEmail`, `SendTemplateEmail`, `SendAccountMail`, `SendSecurityNotice` | — |
+| `mfa` | — | `NewTotpSecret`, `CheckTotp`, `GenerateBackupCodes`, `HashBackupCode` | — |
 | `pagination` | — | — | `Page[T]`, `Cursor[T]` |
 | `pgtypex` | — | — | `ToPg*`, `FromPg*`, `IsNilPg*`, `UUIDToString` |
 | `queue` | — | `Publish` | `Init`, `SetBackend`, `Subscribe`, `Start`, `Close`, `PublishTx`, `WithTx` |

@@ -24,6 +24,16 @@ in:
   value: any
   target: any
 `},
+	"EqualsIgnoreCase": {Fn: EqualsIgnoreCase, Usage: `
+in:
+  value: any
+  target: any
+`},
+	"NotEqualsIgnoreCase": {Fn: NotEqualsIgnoreCase, Usage: `
+in:
+  value: any
+  target: any
+`},
 	"IsIn": {Fn: IsIn, Usage: `
 in:
   value: any

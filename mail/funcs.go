@@ -1,5 +1,5 @@
 //ff:type feature=mail type=model
-//ff:what Funcs — the mail package's TANGL-callable functions (SendEmail, SendTemplateEmail)
+//ff:what Funcs — the mail package's TANGL-callable functions (SendEmail, SendTemplateEmail, SendAccountMail, SendSecurityNotice)
 package mail
 
 import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
@@ -23,5 +23,28 @@ in:
   subject: string
   template-name: string
   data: any
+`},
+	"SendAccountMail": {Fn: SendAccountMail, Usage: `
+in:
+  to: string
+  token: string
+  subject: string
+  link-path: string
+  body: string
+  purpose: string
+  default-from: string
+  default-base-url: string
+out:
+  accepted: bool
+`},
+	"SendSecurityNotice": {Fn: SendSecurityNotice, Usage: `
+in:
+  to: string
+  subject: string
+  body: string
+  detail: string
+  kind: string
+  default-from: string
+  default-base-url: string
 `},
 }

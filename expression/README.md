@@ -6,7 +6,7 @@ TANGL 조건식 규칙(`<조건> `이름` 이다`)이 하던 원자 판정을 ru
 
 판정은 세 층으로 나뉜다. 원자 판정은 이 패키지의 rule이, 조합(그리고·또는·부정·근거·반박·예외)은 사안이, 결론은 evaluate가 맡는다. 그래서 논리(`그리고`·`또는`·`다음 중`)는 함수가 없고, 경로 사슬(`` `a` 의 `b` ``)은 인자의 맥락 참조(`맥락[…]` → `toulmin.CtxRef`)가 대신한다.
 
-의미는 tangl의 지금 구현과 같다.
+의미는 tangl의 지금 구현과 같다. `EqualsIgnoreCase`·`NotEqualsIgnoreCase`만 tangl에 없는 판정이다(`%v` 꼴을 `strings.EqualFold`로 비교하고, 앞뒤 공백은 떼지 않는다. 근거의 연산자는 `equals ignoring case`).
 
 - 양쪽을 `fmt.Sprintf("%v", …)` 문자열로 바꿔 비교한다. 그래서 `int64(5)`는 `"5"`와 같고, `true`는 `"true"`와 같다.
 - 크기 비교는 양쪽 `%v` 꼴을 `float64`로 읽는다. 어느 한쪽이라도 숫자로 읽히지 않으면 성립하지 않는다.
@@ -19,6 +19,8 @@ TANGL 조건식 규칙(`<조건> `이름` 이다`)이 하던 원자 판정을 ru
 | `IsNotEmpty` | `is not empty` / `비어 있지 않으면` | `value: any` |
 | `Equals` | `equals` / `와 같으면` | `value: any`, `target: any` |
 | `NotEquals` | `not … equals` / `같지 않으면` | `value: any`, `target: any` |
+| `EqualsIgnoreCase` | (tangl 연산자 아님) `Equals` 를 대소문자 무시(`strings.EqualFold`)로 | `value: any`, `target: any` |
+| `NotEqualsIgnoreCase` | `EqualsIgnoreCase` 의 부정 | `value: any`, `target: any` |
 | `IsIn` | `is in` / `중 하나면` | `value: any`, `list: any` |
 | `IsNotIn` | `not … is in` / `중 하나가 아니면` | `value: any`, `list: any` |
 | `IsGreaterThan` | `is greater than` / `보다 크면` | `value: any`, `target: any` |
