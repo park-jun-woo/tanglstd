@@ -1,5 +1,5 @@
 //ff:func feature=pgtypex type=util control=sequence
-//ff:what ISO 8601 duration 초 컴포넌트 (소수점 6자리까지) 를 마이크로초 정수로 변환한다
+//ff:what ISO 8601 duration 초 컴포넌트 (소수점 6자리까지) 를 마이크로초 정수로 변환한다 (int64 를 넘치면 오류)
 package pgtypex
 
 import (
@@ -25,7 +25,10 @@ func parseSecondsToMicros(s string) (int64, error) {
 	if err != nil {
 		return 0, err
 	}
-	micros := whole * 1_000_000
+	var micros int64
+	if err := addScaled64(&micros, whole, 1_000_000); err != nil {
+		return 0, err
+	}
 	if fracPart != "" {
 		if len(fracPart) > 6 {
 			fracPart = fracPart[:6]
@@ -37,7 +40,9 @@ func parseSecondsToMicros(s string) (int64, error) {
 		if err != nil {
 			return 0, err
 		}
-		micros += f
+		if err := addScaled64(&micros, f, 1); err != nil {
+			return 0, err
+		}
 	}
 	if neg {
 		micros = -micros
