@@ -12,7 +12,7 @@ func TestResolvedCookieAttrs(t *testing.T) {
 	a := resolvedCookieAttrs(Config{AccessTTL: 5 * time.Minute, RefreshTTL: time.Hour})
 	want := CookieAttrs{
 		AccessName:  "__Host-access_token",
-		RefreshName: "__Host-refresh_token",
+		RefreshName: "__Secure-refresh_token",
 		SameSite:    http.SameSiteLaxMode,
 		AccessTTL:   5 * time.Minute,
 		RefreshTTL:  time.Hour,

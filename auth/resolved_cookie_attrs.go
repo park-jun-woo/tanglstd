@@ -13,7 +13,7 @@ func resolvedCookieAttrs(cfg Config) CookieAttrs {
 		a.AccessName = "__Host-access_token"
 	}
 	if a.RefreshName == "" {
-		a.RefreshName = "__Host-refresh_token"
+		a.RefreshName = "__Secure-refresh_token"
 	}
 	if a.SameSite == 0 {
 		a.SameSite = http.SameSiteLaxMode

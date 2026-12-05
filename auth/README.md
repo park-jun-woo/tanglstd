@@ -31,7 +31,7 @@
 | 이름 | 설명 |
 |---|---|
 | `Config`, `Configure(Config)` | `SecretEnv`, `AccessTTL`, `RefreshTTL`, `Mode`(`cookie`/`bearer`/`hybrid`, 빈 값은 bearer), `CookieAttrs`. 부팅 때 한 번 부른다(last-write-wins) |
-| `CookieAttrs` | 쿠키 이름(기본 `__Host-access_token`/`__Host-refresh_token`), `SameSite`(기본 Lax), 쿠키 TTL(0이면 Config의 TTL) |
+| `CookieAttrs` | 쿠키 이름(기본 `__Host-access_token`/`__Secure-refresh_token`), `SameSite`(기본 Lax), 쿠키 TTL(0이면 Config의 TTL) |
 | `SetAuthCookies(c *gin.Context, access, refresh string)` | HttpOnly·Secure·SameSite 쿠키 발급. access는 `Path=/`, refresh는 `Path=/auth/refresh`. bearer·빈 모드는 no-op |
 | `ClearAuthCookies(c *gin.Context)` | 같은 Path로 Max-Age=-1 삭제 쿠키 발급. bearer·빈 모드는 no-op |
 | `ExtractAccessFromCookie(c)`, `ExtractRefreshFromCookie(c)` | 요청 쿠키에서 토큰을 꺼낸다(없으면 `""`) |

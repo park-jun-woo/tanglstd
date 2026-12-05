@@ -12,7 +12,7 @@ import "github.com/gin-gonic/gin"
 // (browsers key cookies on name + path + domain). We therefore emit:
 //
 //   - name = __Host-access_token,  path = "/"
-//   - name = __Host-refresh_token, path = "/auth/refresh"
+//   - name = __Secure-refresh_token, path = "/auth/refresh"
 //
 // MaxAge=-1 is preferred over MaxAge=0 because Go's net/http renders it as
 // the explicit `Max-Age=0` + `Expires=<epoch>` combo, which older browsers

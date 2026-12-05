@@ -20,7 +20,7 @@ func TestClearAuthCookies(t *testing.T) {
 	if !strings.HasPrefix(headers[0], "__Host-access_token=;") || !strings.Contains(headers[0], "Path=/;") || !strings.Contains(headers[0], "Max-Age=0") {
 		t.Errorf("access delete cookie: %q", headers[0])
 	}
-	if !strings.HasPrefix(headers[1], "__Host-refresh_token=;") || !strings.Contains(headers[1], "Path=/auth/refresh") || !strings.Contains(headers[1], "Max-Age=0") {
+	if !strings.HasPrefix(headers[1], "__Secure-refresh_token=;") || !strings.Contains(headers[1], "Path=/auth/refresh") || !strings.Contains(headers[1], "Max-Age=0") {
 		t.Errorf("refresh delete cookie: %q", headers[1])
 	}
 

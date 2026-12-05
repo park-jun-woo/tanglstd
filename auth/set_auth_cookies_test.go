@@ -23,7 +23,7 @@ func TestSetAuthCookies(t *testing.T) {
 		access.MaxAge != int((15*time.Minute).Seconds()) {
 		t.Errorf("access cookie: %+v", access)
 	}
-	if refresh.Name != "__Host-refresh_token" || refresh.Value != "refresh-jwt" || refresh.Path != refreshCookiePath ||
+	if refresh.Name != "__Secure-refresh_token" || refresh.Value != "refresh-jwt" || refresh.Path != refreshCookiePath ||
 		!refresh.HttpOnly || !refresh.Secure || refresh.MaxAge != int((168*time.Hour).Seconds()) {
 		t.Errorf("refresh cookie: %+v", refresh)
 	}

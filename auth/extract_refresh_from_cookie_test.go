@@ -15,7 +15,7 @@ func TestExtractRefreshFromCookie(t *testing.T) {
 	if got := ExtractRefreshFromCookie(c); got != "" {
 		t.Fatalf("absent cookie: got %q", got)
 	}
-	c.Request.AddCookie(&http.Cookie{Name: "__Host-refresh_token", Value: "r"})
+	c.Request.AddCookie(&http.Cookie{Name: "__Secure-refresh_token", Value: "r"})
 	if got := ExtractRefreshFromCookie(c); got != "r" {
 		t.Fatalf("got %q, want r", got)
 	}
