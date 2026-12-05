@@ -40,6 +40,8 @@ out 없음. OPA 평가에 쓰는 Go context는 `toulmin.GoContext(ctx)`다(호�
 | OPA 평가 실패 | -1 | `OPA eval failed: <wrapped>` |
 | `data.authz.allow`가 없거나 bool이 아니거나 false | -1 | `forbidden` |
 
+판정은 toulmin 그래프(`newAuthzGraph`)다. 일반 규칙 `denyByDefault`(기본 거부)를 반박 규칙 `policyAllows`(OPA 평가)가 공격하고, 예외 `authzDisabled`(`DISABLE_AUTHZ=1`)가 무효로 한다. 기본 거부가 이기지 못하면 `+1`, 이기면 `-1`이고 근거는 `policyAllows`의 근거(위 표의 오류)다.
+
 `@error 403` — 업무 흐름에서 `-1`이면 403으로 응답한다.
 
 ## Go API

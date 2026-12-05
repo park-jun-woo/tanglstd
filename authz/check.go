@@ -1,14 +1,10 @@
 //ff:func feature=authz type=rule control=sequence
-//ff:what Check — rule: OPA 정책 data.authz.allow 를 평가해 허용이면 +1, 거부·평가 실패면 -1(근거 error)
+//ff:what Check — rule: authz 판정 그래프(기본 거부 ← OPA 허용·DISABLE_AUTHZ)로 허용이면 +1, 거부면 -1(근거 error)
 package authz
 
 import (
-	"errors"
-	"fmt"
 	"os"
 
-	"github.com/open-policy-agent/opa/v1/rego"
-	"github.com/open-policy-agent/opa/v1/storage/inmem"
 	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
 )
 
@@ -31,61 +27,28 @@ import (
 // The Go context for OPA evaluation is toulmin.GoContext(ctx).
 // DISABLE_AUTHZ=1 bypasses the check (+1).
 //
+// The judgment is authzGraph: denyByDefault, rebutted by policyAllows (the
+// OPA evaluation) and undercut by authzDisabled. The -1 evidence is
+// policyAllows' evidence.
+//
 // @error 403 — forbidden (denied, not initialized, bad input, or OPA failure)
 func Check(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {
-	if os.Getenv("DISABLE_AUTHZ") == "1" {
-		return 1, nil
+	input, owners, inputErr := checkInput(ctx, specs)
+	facts := toulmin.NewContext()
+	facts.Set("disabled", os.Getenv("DISABLE_AUTHZ") == "1")
+	facts.Set("policy", globalPolicy)
+	facts.Set("input", input)
+	facts.Set("owners", owners)
+	facts.Set("go-ctx", toulmin.GoContext(ctx))
+	if inputErr != nil {
+		facts.Set("input-error", inputErr)
 	}
-	if globalPolicy == "" {
-		return -1, errors.New("authz not initialized")
-	}
-	action, err := toulmin.Arg[string](ctx, specs, "action")
+	results, err := authzGraph.Evaluate(facts, toulmin.EvalOption{Trace: true})
 	if err != nil {
 		return -1, err
 	}
-	resource, err := toulmin.Arg[string](ctx, specs, "resource")
-	if err != nil {
-		return -1, err
-	}
-	resourceID, err := toulmin.OptArg[string](ctx, specs, "resource-id")
-	if err != nil {
-		return -1, err
-	}
-	owners, err := toulmin.OptArg[map[string]map[string]any](ctx, specs, "owners")
-	if err != nil {
-		return -1, err
-	}
-	if owners == nil {
-		owners = map[string]map[string]any{}
-	}
-	claims, _ := specs.Get(ctx, "claim")
-	if claims == nil {
-		claims = map[string]any{}
-	}
-
-	// data.owners is a nested map[resource]map[resourceID]ownerID so rego can
-	// dereference data.owners.<resource>[input.resource_id].
-	store := inmem.NewFromObject(map[string]any{"owners": owners})
-	result, err := rego.New(
-		rego.Query("data.authz.allow"),
-		rego.Module("policy.rego", globalPolicy),
-		rego.Store(store),
-		rego.Input(map[string]any{
-			"claims":      claims,
-			"action":      action,
-			"resource":    resource,
-			"resource_id": resourceID,
-		}),
-	).Eval(toulmin.GoContext(ctx))
-	if err != nil {
-		return -1, fmt.Errorf("OPA eval failed: %w", err)
-	}
-	if len(result) == 0 {
-		return -1, errors.New("forbidden")
-	}
-	allowed, ok := result[0].Expressions[0].Value.(bool)
-	if !ok || !allowed {
-		return -1, errors.New("forbidden")
+	if results[0].Verdict > 0 {
+		return -1, denialReason(results[0].Trace)
 	}
 	return 1, nil
 }
