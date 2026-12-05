@@ -14,7 +14,7 @@ import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
 // OwnerSpec carries no criterion, so it is accepted but not read.
 func IsOwner(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {
 	user, _ := specs.Get(ctx, "user")
-	if user == nil {
+	if isNilValue(user) {
 		return -1, nil
 	}
 	userID, err := scalarArg(ctx, specs, "user-id")

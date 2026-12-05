@@ -42,7 +42,7 @@ Every rule has the signature `func(toulmin.Context, toulmin.Specs) (float64, any
 | `IsInternalStaff` | `internal: bool` (optional) | internal is true |
 | `IsLegacyBrowser` | `legacy-browser: bool` (optional) | legacy-browser is true |
 | `IsRegion` | `user-region: string`, `region: string` | user-region == region |
-| `HasAttribute` | `attributes: map[string]any`, `key: string`, `value: any` | attributes[key] == value |
+| `HasAttribute` | `attributes: map[string]any`, `key: string`, `value: any` | attributes has key and attributes[key] == value (same comparable type; slices and maps never match) |
 | `IsUserInPercentage` | `user-id: string`, `percentage: float64` | deterministic hash of user-id < percentage (e.g. 0.3 = 30%) |
 
 The criteria `region`, `key`/`value` and `percentage` may instead come as the typed Spec `*RegionSpec`, `*AttributeSpec` or `*PercentageSpec` (TANGL 기준 clause or Go `.With`); the rule finds it by type among the InSpecs and it wins over the named input. `percentage` accepts float64 or int64.

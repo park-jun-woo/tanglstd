@@ -1,9 +1,10 @@
 //ff:func feature=moderate type=util control=selection
-//ff:what argNum — reads a required numeric input as float64 (accepts float64, int64 and int)
+//ff:what argNum — reads a required numeric input as float64 (accepts float64, int64 and int; NaN and ±Inf are errors)
 package moderate
 
 import (
 	"fmt"
+	"math"
 
 	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
 )
@@ -11,20 +12,25 @@ import (
 // argNum reads the input name (see toulmin.Specs.Get) as a float64. TANGL
 // numeric literals arrive as int64 while ctx facts may be float64 or int, so
 // all three are accepted. A missing input or any other type (nil included) is
-// an error.
+// an error, and so is NaN or ±Inf (every comparison with NaN is false).
 func argNum(ctx toulmin.Context, specs toulmin.Specs, name string) (float64, error) {
 	v, ok := specs.Get(ctx, name)
 	if !ok {
 		return 0, fmt.Errorf("moderate: missing input %q", name)
 	}
-	switch n := v.(type) {
+	var n float64
+	switch x := v.(type) {
 	case float64:
-		return n, nil
+		n = x
 	case int64:
-		return float64(n), nil
+		n = float64(x)
 	case int:
-		return float64(n), nil
+		n = float64(x)
 	default:
 		return 0, fmt.Errorf("moderate: input %q: want a number, got %T", name, v)
 	}
+	if math.IsNaN(n) || math.IsInf(n, 0) {
+		return 0, fmt.Errorf("moderate: input %q: %v is not a finite number", name, n)
+	}
+	return n, nil
 }

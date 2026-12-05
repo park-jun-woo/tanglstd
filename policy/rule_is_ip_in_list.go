@@ -8,7 +8,9 @@ import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
 // The list is input list; it is also accepted as the typed Spec IPListSpec
 // (looked up by type among specs, wins over input list). client-ip and,
 // without an IPListSpec, list are required: a missing or mistyped input
-// gives -1 with the input error as evidence.
+// gives -1 with the input error as evidence. Addresses are compared as IPs
+// (sameIP: "::ffff:10.0.0.1" is "10.0.0.1"); an empty client-ip is never in
+// the list.
 func IsIPInList(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {
 	var list []string
 	var err error
@@ -22,7 +24,7 @@ func IsIPInList(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {
 		return -1, err
 	}
 	for _, ip := range list {
-		if ip == clientIP {
+		if sameIP(ip, clientIP) {
 			return 1, nil
 		}
 	}

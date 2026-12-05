@@ -52,7 +52,7 @@ Every rule returns +1 when it holds and -1 otherwise; a missing or mistyped inpu
 | `IsDirectManager` | `org-tree: OrgTree`, `approver-id: string`, `requester-id: string` | - | Approver is requester's direct manager |
 | `IsUnderBudget` | `amount: float64`, `budget: *Budget` | - | Amount <= budget.Remaining |
 | `IsBudgetFrozen` | `budget: *Budget` | - | Budget is frozen (Rebuttal) |
-| `HasApprovalRole` | `approver-role: string`, `role: string` | `*ApproverSpec` (Role) | Approver role matches the wanted role |
+| `HasApprovalRole` | `approver-role: string`, `role: string` | `*ApproverSpec` (Role) | Approver role is non-empty and matches the wanted role |
 | `IsAboveLevel` | `approver-level: int64`, `level: int64` | `*ApproverSpec` (Level) | Approver level >= minimum level |
 | `IsSmallAmount` | `amount: float64`, `max: float64` | `*ThresholdSpec` (Max) | Amount <= threshold |
 | `IsUrgent` | `request-metadata: map[string]any` | - | Request metadata has urgent=true |

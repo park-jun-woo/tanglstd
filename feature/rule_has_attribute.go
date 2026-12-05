@@ -4,7 +4,9 @@ package feature
 
 import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
 
-// HasAttribute is a rule: +1 when attributes[key] == value, -1 otherwise.
+// HasAttribute is a rule: +1 when attributes has key and attributes[key] ==
+// value (sameAttr: same comparable type and equal; a slice or map never
+// matches instead of panicking), -1 otherwise.
 // key and value come from an *AttributeSpec anywhere in specs (TANGL 기준
 // clause or Go .With); without one they are the inputs key and value (also
 // accepted as the typed Spec AttributeSpec). A missing or mistyped input is
@@ -26,7 +28,8 @@ func HasAttribute(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {
 			return -1, err
 		}
 	}
-	if attrs[key] != value {
+	got, present := attrs[key]
+	if !present || !sameAttr(got, value) {
 		return -1, nil
 	}
 	return 1, nil

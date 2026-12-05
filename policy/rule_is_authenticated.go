@@ -8,7 +8,7 @@ import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
 // -1 otherwise (evidence nil). user is optional and may be of any type.
 func IsAuthenticated(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {
 	user, _ := specs.Get(ctx, "user")
-	if user == nil {
+	if isNilValue(user) {
 		return -1, nil
 	}
 	return 1, nil

@@ -41,10 +41,10 @@ mux.Handle("/admin/users", policy.Guard(g, buildCtx)(adminHandler))
 
 | Rule | Inputs (`in:`) | Typed Spec | +1 when |
 |---|---|---|---|
-| `IsAuthenticated` | `user: any` | — | user is present and non-nil |
+| `IsAuthenticated` | `user: any` | — | user is present and non-nil (a typed nil pointer or map counts as nil) |
 | `IsInRole` | `user: any`, `user-role: any`, `role: any` | `*RoleSpec` for `role` | user present and user-role == role (by value) |
 | `IsOwner` | `user: any`, `user-id: any`, `resource-owner: any` | `*OwnerSpec` (accepted, no criterion) | user present and user-id == resource-owner (by value) |
-| `IsIPInList` | `list: []string`, `client-ip: string` | `*IPListSpec` for `list` | client-ip is in list |
+| `IsIPInList` | `list: []string`, `client-ip: string` | `*IPListSpec` for `list` | client-ip is in list (compared as IP addresses: `::ffff:10.0.0.1` is `10.0.0.1`; empty never matches) |
 | `IsRateLimited` | `rate-limiter: RateLimiter`, `client-ip: string` | — | rate-limiter reports client-ip as limited |
 | `HasHeader` | `header: string`, `headers: map[string]string` | `*HeaderSpec` for `header` | headers[header] is non-empty |
 

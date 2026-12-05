@@ -15,7 +15,7 @@ import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
 // input error as evidence; a nil or empty role gives -1, evidence nil.
 func IsInRole(ctx toulmin.Context, specs toulmin.Specs) (float64, any) {
 	user, _ := specs.Get(ctx, "user")
-	if user == nil {
+	if isNilValue(user) {
 		return -1, nil
 	}
 	userRole, err := scalarArg(ctx, specs, "user-role")
