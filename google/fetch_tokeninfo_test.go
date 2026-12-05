@@ -27,12 +27,12 @@ func TestFetchTokeninfo(t *testing.T) {
 			t.Fatalf("%s = %v, want %s (%v)", k, m[k], v, m)
 		}
 	}
-	t.Setenv("TANGLSTD_GOOGLE_TEST_BASE", " http://mock.test:9/ ")
+	t.Setenv("TANGLSTD_GOOGLE_TEST_BASE", " http://127.0.0.1:9/ ")
 	base := toulmin.InSpec{Name: "base-url-env", Value: "TANGLSTD_GOOGLE_TEST_BASE"}
 	if err := FetchTokeninfo(ctx, toulmin.Specs{toulmin.InSpec{Name: "id-token", Value: "a.b.c"}, base, out}); err != nil {
 		t.Fatal(err)
 	}
-	if u := (*seen)[1].URL; u.Host != "mock.test:9" || u.Path != "/tokeninfo" {
+	if u := (*seen)[1].URL; u.Host != "127.0.0.1:9" || u.Path != "/tokeninfo" {
 		t.Fatalf("override url %s", u)
 	}
 	t.Setenv("TANGLSTD_GOOGLE_TEST_BASE", "")

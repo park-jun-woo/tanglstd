@@ -14,7 +14,7 @@ Google 로그인 ID 토큰 확인 do 패키지. nisabit `internal/external.Fetch
 ### FetchTokeninfo
 
 - JWT 모양(4096바이트 이하, 점으로 나뉜 base64url 세 덩어리)이 아니면 Google을 부르지 않고 401.
-- `GET <base>/tokeninfo?id_token=<토큰>`, 5초 제한. `<base>`는 `https://oauth2.googleapis.com`이고, `base-url-env`가 가리키는 환경 변수가 있으면 그 값(로컬 모의 서버용 — 주소만 바뀌고 클레임 검사는 그대로)이다.
+- `GET <base>/tokeninfo?id_token=<토큰>`, 5초 제한. `<base>`는 `https://oauth2.googleapis.com`이고, `base-url-env`가 가리키는 환경 변수가 있으면 그 값(로컬 모의 서버용 — 주소만 바뀌고 클레임 검사는 그대로)이다. 그 값은 `https` 주소이거나 루프백 호스트(`localhost`, `127.0.0.0/8`, `::1`)의 `http` 주소여야 한다. 아니면 부르지 않고 401이다. 상태가 200이 아니거나 본문이 1 MiB 안에서 읽히지 않으면 401이다.
 - 상태 400 이상, 전송 오류, 본문 디코딩 실패는 401.
 - `tokeninfo` 키: `iss`, `aud`, `sub`, `email`, `email-verified`, `exp`, `name`(모두 문자열, 검사 전).
 

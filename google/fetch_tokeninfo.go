@@ -12,7 +12,8 @@ import (
 
 // FetchTokeninfo is a do. Inputs: id-token (from Google Identity Services)
 // and the optional base-url-env, the NAME of an environment variable that
-// replaces https://oauth2.googleapis.com (for a local mock). A token that is
+// replaces https://oauth2.googleapis.com (for a local mock; https, or http
+// on a loopback host only). A token that is
 // not JWT-shaped is rejected without a request. It writes tokeninfo, a
 // map[string]any with the string claims iss, aud, sub, email,
 // email-verified, exp and name, unchecked: ValidateClaims checks them.
