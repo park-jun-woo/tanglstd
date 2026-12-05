@@ -1,5 +1,5 @@
 //ff:func feature=session type=util control=sequence
-//ff:what TestNewMemorySession — returns an empty in-memory SessionModel
+//ff:what TestNewMemorySession — returns an empty in-memory CacheModel
 package session
 
 import (
@@ -9,7 +9,8 @@ import (
 
 func TestNewMemorySession(t *testing.T) {
 	m := NewMemorySession()
-	if got, err := m.Get(context.Background(), "none"); err != nil || got != "" {
-		t.Fatalf("fresh session Get = %q, %v", got, err)
+	var got string
+	if found, err := m.Get(context.Background(), "none", &got); err != nil || found {
+		t.Fatalf("fresh session Get = %v, %v", found, err)
 	}
 }

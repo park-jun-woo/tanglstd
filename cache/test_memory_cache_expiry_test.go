@@ -18,11 +18,12 @@ func TestMemoryCache_Expiry(t *testing.T) {
 
 	time.Sleep(5 * time.Millisecond)
 
-	val, err := c.Get(ctx, "k2")
+	var val string
+	found, err := c.Get(ctx, "k2", &val)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if val != "" {
-		t.Errorf("expected empty after expiry, got %q", val)
+	if found {
+		t.Errorf("expected not found after expiry, got %q", val)
 	}
 }

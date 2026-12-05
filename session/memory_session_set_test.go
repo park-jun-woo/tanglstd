@@ -1,5 +1,5 @@
 //ff:func feature=session type=util control=sequence
-//ff:what TestMemorySessionSet — stores the JSON encoding; an unencodable value is an error
+//ff:what TestMemorySessionSet — stores the JSON encoding, which Get decodes back; an unencodable value is an error
 package session
 
 import (
@@ -14,8 +14,12 @@ func TestMemorySessionSet(t *testing.T) {
 	if err := m.Set(ctx, "k", map[string]int{"a": 1}, time.Minute); err != nil {
 		t.Fatal(err)
 	}
-	if got, _ := m.Get(ctx, "k"); got != `{"a":1}` {
-		t.Fatalf("stored %q", got)
+	if raw := m.(*memorySession).store["k"].value; raw != `{"a":1}` {
+		t.Fatalf("stored %q", raw)
+	}
+	var got map[string]int
+	if found, err := m.Get(ctx, "k", &got); !found || err != nil || got["a"] != 1 {
+		t.Fatalf("decoded %v, %v, %v", got, found, err)
 	}
 	if err := m.Set(ctx, "bad", make(chan int), time.Minute); err == nil {
 		t.Fatal("expected JSON error")

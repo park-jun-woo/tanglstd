@@ -9,7 +9,8 @@ import (
 
 func TestNewMemoryCache(t *testing.T) {
 	m := NewMemoryCache()
-	if got, err := m.Get(context.Background(), "none"); err != nil || got != "" {
-		t.Fatalf("fresh cache Get = %q, %v", got, err)
+	var got string
+	if found, err := m.Get(context.Background(), "none", &got); err != nil || found {
+		t.Fatalf("fresh cache Get = %v, %v", found, err)
 	}
 }

@@ -24,6 +24,9 @@ func TestClassify(t *testing.T) {
 	if _, err := classify(ctx, toulmin.Specs{body, toulmin.InSpec{Name: "classifier", Value: nil}}, "spam"); err == nil {
 		t.Fatal("nil classifier: want error")
 	}
+	if _, err := classify(ctx, toulmin.Specs{body, &ClassifierSpec{}}, "spam"); err == nil {
+		t.Fatal("nil ClassifierSpec.Classifier: want error")
+	}
 	if _, err := classify(ctx, toulmin.Specs{&ClassifierSpec{Classifier: mc}}, "spam"); err == nil {
 		t.Fatal("no body: want error")
 	}

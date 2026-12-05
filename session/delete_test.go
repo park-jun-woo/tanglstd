@@ -18,7 +18,8 @@ func TestDelete(t *testing.T) {
 	if err := Delete(ctx, toulmin.Specs{toulmin.InSpec{Name: "key", Value: "k"}}); err != nil {
 		t.Fatal(err)
 	}
-	if got, _ := m.Get(context.Background(), "k"); got != "" {
+	var got string
+	if found, _ := m.Get(context.Background(), "k", &got); found {
 		t.Fatalf("still stored: %q", got)
 	}
 	if err := Delete(ctx, toulmin.Specs{}); err == nil {

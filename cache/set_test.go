@@ -18,7 +18,8 @@ func TestSet(t *testing.T) {
 	if err := Set(ctx, toulmin.Specs{key, value, ttl}); err != nil {
 		t.Fatal(err)
 	}
-	if got, _ := defaultModel.Get(context.Background(), "k"); got != `"v"` {
+	var got string
+	if _, _ = defaultModel.Get(context.Background(), "k", &got); got != "v" {
 		t.Fatalf("stored %q", got)
 	}
 	for _, specs := range []toulmin.Specs{{value, ttl}, {key, ttl}, {key, value}} {

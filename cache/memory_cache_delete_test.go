@@ -15,7 +15,8 @@ func TestMemoryCacheDelete(t *testing.T) {
 	if err := m.Delete(ctx, "k"); err != nil {
 		t.Fatal(err)
 	}
-	if got, _ := m.Get(ctx, "k"); got != "" {
+	var got string
+	if found, _ := m.Get(ctx, "k", &got); found {
 		t.Fatalf("after delete = %q", got)
 	}
 	if err := m.Delete(ctx, "none"); err != nil {

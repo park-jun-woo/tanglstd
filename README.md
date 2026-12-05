@@ -1,6 +1,6 @@
 # tanglstd
 
-[![version](https://img.shields.io/badge/version-0.1.6-blue)](https://github.com/park-jun-woo/tanglstd/releases)
+[![version](https://img.shields.io/badge/version-0.1.7-blue)](https://github.com/park-jun-woo/tanglstd/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://opensource.org/licenses/MIT)
 
 [한국어](README.ko.md)
@@ -26,6 +26,13 @@ Every rule and do function in the packages below follows this contract. New func
 - **Registration**: one `var Funcs = toulmin.Registry{"F": {Fn: F, Usage: …}}` per package (R1, R3). Every exported rule and do must be in `Funcs`, and only what is in `Funcs` is callable from TANGL (R2, checked by `Registry.Check`).
 - **Usage**: YAML `in:`/`out:` mapping names to Go types. Names are lower-case kebab-case (`password-hash`). A single `"*": any` (`toulmin.WildcardName`) under `in:` accepts any input name.
 - **No value-returning `(any, error)` functions.** Results are emitted as do outputs. Rules are `(float64, any)`; the old `(bool, any)` form is deprecated and removed in the next cleanup.
+- **When the target is missing** (expired included), a do follows the one rule below. Whether something exists is judged by a rule, not by a do.
+
+| Kind | do | Target missing |
+|---|---|---|
+| Delete | `file.Delete`, `storage.DeleteFile`, `session.Delete`, `cache.Delete` | Success (idempotent) |
+| Resource lookup | `file.Download`, `session.Get` | 404 `*errors.ServiceError` (code `not_found`). No output is written |
+| Cache lookup | `cache.Get` | Not an error. No output is written, so a miss differs from an empty value. A later step reading that value with `Arg` fails; to branch on a miss, the document judges it with `expression.IsEmpty` |
 
 ## Judgment Packages
 

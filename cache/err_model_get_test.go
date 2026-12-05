@@ -7,6 +7,6 @@ import (
 	"errors"
 )
 
-func (errModel) Get(context.Context, string) (string, error) {
-	return "", errors.New("cache down")
+func (errModel) Get(context.Context, string, any) (bool, error) {
+	return false, errors.New("cache down")
 }

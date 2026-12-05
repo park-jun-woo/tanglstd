@@ -1,6 +1,6 @@
 # tanglstd
 
-[![version](https://img.shields.io/badge/version-0.1.6-blue)](https://github.com/park-jun-woo/tanglstd/releases)
+[![version](https://img.shields.io/badge/version-0.1.7-blue)](https://github.com/park-jun-woo/tanglstd/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://opensource.org/licenses/MIT)
 
 [English](README.md)
@@ -26,6 +26,13 @@ TANGL 표준 함수 패키지. [toulmin](https://github.com/park-jun-woo/toulmin
 - **등록**: 패키지마다 `var Funcs = toulmin.Registry{"F": {Fn: F, Usage: …}}` 하나(R1·R3). export한 rule·do는 모두 `Funcs`에 있어야 하고, `Funcs`에 있는 것만 TANGL에서 부를 수 있다(R2, `Registry.Check`가 검사).
 - **Usage**: YAML `in:`/`out:`에 이름 → Go 타입. 이름은 소문자 kebab-case(`password-hash`). `in:`에 `"*": any`(`toulmin.WildcardName`) 하나만 두면 아무 입력 이름이나 받는다.
 - **값 반환 함수 `(any, error)`는 쓰지 않는다.** 결과는 do의 출력으로 낸다. rule은 `(float64, any)`다. 옛 `(bool, any)` 꼴은 deprecated이며 다음 정리 때 제거한다.
+- **대상이 없을 때**(만료 포함) do는 아래 규칙 하나를 따른다. "있는가"는 do가 아니라 rule이 판정한다.
+
+| 종류 | do | 대상이 없을 때 |
+|---|---|---|
+| 삭제 | `file.Delete`, `storage.DeleteFile`, `session.Delete`, `cache.Delete` | 성공(멱등) |
+| 자원 조회 | `file.Download`, `session.Get` | 404 `*errors.ServiceError`(code `not_found`). 출력은 쓰지 않는다 |
+| 캐시 조회 | `cache.Get` | 오류가 아니다. 출력을 쓰지 않는다. 그래서 "없음"과 빈 값이 구별된다. 다음 단계가 그 값을 `Arg`로 읽으면 오류이고, 흐름을 나눌 때는 문서가 `expression.IsEmpty`로 판정한다 |
 
 ## 판정 패키지
 

@@ -16,22 +16,23 @@ TTL 기반 키-값 세션 저장소 — 로그인/장바구니 등 사용자 상
 | 메서드 | 시그니처 | 설명 |
 |---|---|---|
 | Set | `Set(ctx context.Context, key string, value any, ttl time.Duration) error` | `value any` — 구조체/맵도 받아 JSON 직렬화 |
-| Get | `Get(ctx context.Context, key string) (string, error)` | JSON 문자열. 미존재/만료면 `""` |
-| Delete | `Delete(ctx context.Context, key string) error` | 키 제거 |
+| Get | `Get(ctx context.Context, key string, dst any) (found bool, err error)` | 저장된 JSON을 `dst`(포인터)로 역직렬화하고 `found = true`. 미존재/만료면 `found = false`, error 없음, `dst`는 그대로. `dst`로 역직렬화되지 않으면 그 error |
+| Delete | `Delete(ctx context.Context, key string) error` | 키 제거 (없어도 에러 없음) |
 
 - `Init(model SessionModel)` — 패키지 기본 모델 주입 (default_model.go). do 함수를 부르기 전에 한 번 호출한다.
 - `NewMemorySession() SessionModel` — in-process 맵 + `sync.RWMutex`, lazy expiration, 재시작 시 소멸.
 - PostgreSQL 구현은 이 패키지에 없다. `interface.yaml`로부터 yongol이 생성한다.
 
 do의 `value`는 `string`이지만 모델의 `Set`은 `value any`를 받는다. Go 코드에서 구조체를
-저장하려면 주입한 모델을 직접 부른다.
+저장하려면 주입한 모델을 직접 부르고, 읽을 때도 같은 꼴의 `dst`로 `Get`한다. `Set`의 JSON 직렬화와
+`Get`의 역직렬화가 짝을 이루므로 넣은 값이 같은 값으로 나온다(문자열 `"v"`는 `"v"`로, 따옴표 없이).
 
 ## TANGL do
 
 | 함수 | in | out | 동작 |
 |---|---|---|---|
 | `Set` | `key: string`, `value: string`, `ttl: int64` | — | `ttl`초 동안 저장 |
-| `Get` | `key: string` | `value: string` | 저장된 JSON 문자열. 미존재/만료 → `""`, error 없음 (원본 `@error 404`는 doc 주석에 남김) |
+| `Get` | `key: string` | `value: string` | 저장한 문자열을 그대로 쓴다. 미존재/만료 → 404 `*errors.ServiceError`(code `not_found`), `value`는 쓰지 않음. 저장된 값이 문자열이 아니면 error |
 | `Delete` | `key: string` | — | 키 제거. 없어도 성공 |
 
 꼴은 모두 `func(ctx toulmin.Context, specs toulmin.Specs) error`. 입력이 없거나 타입이
@@ -54,5 +55,6 @@ err = session.Get(ctx, toulmin.Specs{
     toulmin.InSpec{Name: "key", Value: sid},
     toulmin.OutSpec{Name: "value", Path: []string{"sess"}},
 })
+// 없거나 만료되면 err는 404 *errors.ServiceError(code "not_found")
 err = session.Delete(ctx, toulmin.Specs{toulmin.InSpec{Name: "key", Value: sid}})
 ```

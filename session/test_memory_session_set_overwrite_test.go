@@ -15,8 +15,9 @@ func TestMemorySession_SetOverwrite(t *testing.T) {
 	s.Set(ctx, "k3", "v1", 10*time.Second)
 	s.Set(ctx, "k3", "v2", 10*time.Second)
 
-	val, _ := s.Get(ctx, "k3")
-	if val != `"v2"` {
-		t.Errorf("expected %q, got %q", `"v2"`, val)
+	var val string
+	_, _ = s.Get(ctx, "k3", &val)
+	if val != "v2" {
+		t.Errorf("expected %q, got %q", "v2", val)
 	}
 }

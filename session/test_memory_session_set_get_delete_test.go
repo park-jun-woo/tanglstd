@@ -16,23 +16,24 @@ func TestMemorySession_SetGetDelete(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	val, err := s.Get(ctx, "k1")
+	var val string
+	found, err := s.Get(ctx, "k1", &val)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if val != `"hello"` {
-		t.Errorf("expected %q, got %q", `"hello"`, val)
+	if !found || val != "hello" {
+		t.Errorf("expected %q, got %q (found %v)", "hello", val, found)
 	}
 
 	if err := s.Delete(ctx, "k1"); err != nil {
 		t.Fatal(err)
 	}
 
-	val, err = s.Get(ctx, "k1")
+	found, err = s.Get(ctx, "k1", &val)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if val != "" {
-		t.Errorf("expected empty after delete, got %q", val)
+	if found {
+		t.Error("expected not found after delete")
 	}
 }
