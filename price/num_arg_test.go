@@ -3,13 +3,14 @@
 package price
 
 import (
+	"math"
 	"testing"
 
 	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
 )
 
 // TestNumArg covers every branch of numArg: a missing input, each accepted
-// numeric type, and a nil or non-numeric value.
+// numeric type, a nil or non-numeric value, and NaN or ±Inf.
 func TestNumArg(t *testing.T) {
 	cases := []struct {
 		name    string
@@ -23,6 +24,8 @@ func TestNumArg(t *testing.T) {
 		{"int", toulmin.Specs{toulmin.InSpec{Name: "n", Value: 3}}, 3, false},
 		{"nil", toulmin.Specs{toulmin.InSpec{Name: "n", Value: nil}}, 0, true},
 		{"string", toulmin.Specs{toulmin.InSpec{Name: "n", Value: "5"}}, 0, true},
+		{"NaN", toulmin.Specs{toulmin.InSpec{Name: "n", Value: math.NaN()}}, 0, true},
+		{"+Inf", toulmin.Specs{toulmin.InSpec{Name: "n", Value: math.Inf(1)}}, 0, true},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

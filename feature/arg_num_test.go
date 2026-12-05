@@ -1,8 +1,9 @@
 //ff:func feature=feature type=util control=sequence
-//ff:what TestArgNum — argNum accepts float64, int64 and int, rejects missing and non-numeric inputs
+//ff:what TestArgNum — argNum accepts float64, int64 and int, rejects missing, non-numeric and non-finite inputs
 package feature
 
 import (
+	"math"
 	"testing"
 
 	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
@@ -22,6 +23,12 @@ func TestArgNum(t *testing.T) {
 	}
 	if _, err := argNum(ctx, in("x"), "n"); err == nil {
 		t.Fatal("string: want error")
+	}
+	if _, err := argNum(ctx, in(math.NaN()), "n"); err == nil {
+		t.Fatal("NaN: want error")
+	}
+	if _, err := argNum(ctx, in(math.Inf(-1)), "n"); err == nil {
+		t.Fatal("-Inf: want error")
 	}
 	if _, err := argNum(ctx, nil, "n"); err == nil {
 		t.Fatal("missing: want error")

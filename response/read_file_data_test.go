@@ -1,5 +1,5 @@
 //ff:func feature=response type=util control=iteration dimension=1
-//ff:what TestReadFileData — 경로·내용 기본값, 지정 값, 둘 다/둘 다 없음, 타입·disposition 오류
+//ff:what TestReadFileData — 경로·내용 기본값, 지정 값, 둘 다/둘 다 없음, .. 경로, 타입·disposition 오류
 package response
 
 import (
@@ -34,6 +34,7 @@ func TestReadFileData(t *testing.T) {
 		nil,
 		{in("path", "/a"), in("content", "x")},
 		{in("path", 1)},
+		{in("path", "/srv/../etc/passwd")},
 		{in("path", "/a"), in("disposition", "download")},
 	}
 	for i, s := range bad {
