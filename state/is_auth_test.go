@@ -4,4 +4,4 @@ package state
 
 import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
 
-func isAuth(ctx toulmin.Context, specs toulmin.Specs) (bool, any) { return true, nil }
+func isAuth(ctx toulmin.Context, specs toulmin.Specs) (float64, any) { return 1, nil }

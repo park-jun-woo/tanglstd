@@ -4,4 +4,4 @@ package state
 
 import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
 
-func isAdmin(ctx toulmin.Context, specs toulmin.Specs) (bool, any) { return true, nil }
+func isAdmin(ctx toulmin.Context, specs toulmin.Specs) (float64, any) { return 1, nil }
