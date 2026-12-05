@@ -15,7 +15,7 @@ require (
 	github.com/microcosm-cc/bluemonday v1.0.27
 	github.com/oapi-codegen/runtime v1.9.1
 	github.com/open-policy-agent/opa v1.23.0
-	github.com/park-jun-woo/toulmin/go v0.10.0
+	github.com/park-jun-woo/toulmin/go v0.10.1-0.20261205161816-1366fa9093e7
 	github.com/pquerna/otp v1.5.0
 	go.opentelemetry.io/otel v1.48.0
 	go.opentelemetry.io/otel/trace v1.48.0
@@ -97,5 +97,3 @@ require (
 	golang.org/x/text v0.44.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 )
-
-replace github.com/park-jun-woo/toulmin/go => /home/parkjunwoo/6-github/toulmin/go
