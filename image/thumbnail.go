@@ -14,13 +14,13 @@ import (
 //
 // Thumbnail reads data (image bytes: JPEG, PNG, GIF, ...) and writes data
 // as a 200x200 PNG (center crop, Lanczos). It fails when the image cannot be
-// decoded or encoded.
+// decoded or encoded, or (413) when it is over maxPixels.
 func Thumbnail(ctx toulmin.Context, specs toulmin.Specs) error {
 	data, err := toulmin.Arg[[]byte](ctx, specs, "data")
 	if err != nil {
 		return err
 	}
-	src, err := imaging.Decode(bytes.NewReader(data))
+	src, err := decodeBounded(data)
 	if err != nil {
 		return err
 	}
